@@ -270,6 +270,7 @@ p + p { margin-top: 1.4em; }
 }
 .candle:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
 .digits { display: flex; gap: 12px; justify-content: center; }
+.digit { display: flex; flex-direction: column; align-items: center; }
 .stick {
   display: block;
   width: 24px; height: 92px;
@@ -315,11 +316,23 @@ p + p { margin-top: 1.4em; }
 
 .bit {
   position: fixed;
-  top: -20px;
+  top: 0; left: 0;
   width: 9px; height: 14px;
   z-index: 60;
   pointer-events: none;
-  border-radius: 1px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+}
+
+.puff {
+  position: fixed;
+  width: 22px; height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%);
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0;
 }
 
 footer {
@@ -345,3 +358,15 @@ footer {
   .petals, .shoot { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ---------- anime.js entrance hooks ----------
+   These only take effect when anime.js has loaded (app.js adds .js-anim
+   to <body>). Without it, nothing is hidden and the page renders plainly. */
+
+.word, .lw { display: inline-block; }
+.print-wrap { will-change: transform, opacity; }
+
+body.js-anim .anim-in,
+body.js-anim .lw,
+body.js-anim .print-wrap { opacity: 0; }
